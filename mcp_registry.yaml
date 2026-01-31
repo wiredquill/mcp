@@ -1,0 +1,152 @@
+# MCP Server Registry for SUSE AI
+# Format compatible with SUSE AI MCP registry standard
+
+servers:
+  - name: mcp-hue
+    image: registry.suse.com/mcp/mcp-hue:1.0.0
+    type: server
+    meta:
+      category: smart-home
+      tags:
+        - hue
+        - philips
+        - lighting
+        - smart-home
+        - suse
+        - rancher
+      sidecarConfig:
+        commandType: docker
+        command: "docker run -p 8080:8080 -e HUE_HOST={{config.hue.host}} -e HUE_API_KEY={{config.hue.apiKey}} registry.suse.com/mcp/mcp-hue:1.0.0"
+        port: 8080
+        source: registry.suse.com/mcp/mcp-hue
+    about:
+      title: "MCP Hue"
+      description: "MCP server for Philips Hue smart lighting"
+    source:
+      project: https://github.com/wiredquill/mcp
+      tag: "1.0.0"
+    config:
+      description: "Philips Hue Bridge connection settings"
+      secrets:
+        - env: HUE_HOST
+          name: host
+          example: "192.168.1.100"
+          type: text
+          templated: true
+          mandatory: true
+        - env: HUE_API_KEY
+          name: apiKey
+          example: ""
+          type: secret
+          templated: true
+          mandatory: true
+
+  - name: mcp-homeassistant
+    image: registry.suse.com/mcp/mcp-homeassistant:1.0.0
+    type: server
+    meta:
+      category: smart-home
+      tags:
+        - homeassistant
+        - automation
+        - smart-home
+        - suse
+        - rancher
+      sidecarConfig:
+        commandType: docker
+        command: "docker run -p 8080:8080 -e HASS_HOST={{config.hass.host}} -e HASS_TOKEN={{config.hass.token}} registry.suse.com/mcp/mcp-homeassistant:1.0.0"
+        port: 8080
+        source: registry.suse.com/mcp/mcp-homeassistant
+    about:
+      title: "MCP Home Assistant"
+      description: "MCP server for Home Assistant home automation"
+    source:
+      project: https://github.com/wiredquill/mcp
+      tag: "1.0.0"
+    config:
+      description: "Home Assistant connection settings"
+      secrets:
+        - env: HASS_HOST
+          name: host
+          example: "192.168.1.100"
+          type: text
+          templated: true
+          mandatory: true
+        - env: HASS_TOKEN
+          name: token
+          example: ""
+          type: secret
+          templated: true
+          mandatory: true
+
+  - name: mcp-appletv
+    image: registry.suse.com/mcp/mcp-appletv:1.0.0
+    type: server
+    meta:
+      category: smart-home
+      tags:
+        - appletv
+        - apple
+        - media
+        - remote
+        - suse
+        - rancher
+      sidecarConfig:
+        commandType: docker
+        command: "docker run -p 8080:8080 -e APPLETV_HOST={{config.appletv.host}} registry.suse.com/mcp/mcp-appletv:1.0.0"
+        port: 8080
+        source: registry.suse.com/mcp/mcp-appletv
+    about:
+      title: "MCP Apple TV"
+      description: "MCP server for Apple TV remote control"
+    source:
+      project: https://github.com/wiredquill/mcp
+      tag: "1.0.0"
+    config:
+      description: "Apple TV connection settings"
+      secrets:
+        - env: APPLETV_HOST
+          name: host
+          example: "192.168.1.100"
+          type: text
+          templated: true
+          mandatory: true
+
+  - name: mcp-media
+    image: registry.suse.com/mcp/mcp-media:1.0.0
+    type: server
+    meta:
+      category: media
+      tags:
+        - media
+        - sonarr
+        - radarr
+        - plex
+        - suse
+        - rancher
+      sidecarConfig:
+        commandType: docker
+        command: "docker run -p 8080:8080 registry.suse.com/mcp/mcp-media:1.0.0"
+        port: 8080
+        source: registry.suse.com/mcp/mcp-media
+    about:
+      title: "MCP Media"
+      description: "MCP server for media management (Sonarr, Radarr, Plex)"
+    source:
+      project: https://github.com/wiredquill/mcp
+      tag: "1.0.0"
+    config:
+      description: "Media stack connection settings"
+      secrets:
+        - env: SONARR_HOST
+          name: sonarrHost
+          example: "sonarr:8989"
+          type: text
+          templated: true
+          mandatory: false
+        - env: SONARR_API_KEY
+          name: sonarrApiKey
+          example: ""
+          type: secret
+          templated: true
+          mandatory: false

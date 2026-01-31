@@ -1,0 +1,21 @@
+apiVersion: v2
+name: mcp-hue
+description: MCP server for Philips Hue smart lighting - Rancher/Kubernetes deployment
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - mcp
+  - hue
+  - philips-hue
+  - smart-home
+  - lighting
+  - suse
+  - rancher
+home: https://github.com/wiredquill/mcp
+maintainers:
+  - name: SUSE
+    url: https://www.suse.com
+annotations:
+  catalog.cattle.io/display-name: MCP Hue
+  catalog.cattle.io/os: linux

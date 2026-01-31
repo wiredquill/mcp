@@ -1,0 +1,80 @@
+name: Build and Push Docker Images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'mcp-*/Dockerfile'
+      - 'mcp-*/pyproject.toml'
+      - 'mcp-*/mcp_*/**'
+  workflow_dispatch:
+    inputs:
+      server:
+        description: 'MCP server to build (or "all")'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - mcp-hue
+          - mcp-homeassistant
+          - mcp-appletv
+          - mcp-media
+
+env:
+  REGISTRY: registry.suse.com/mcp
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect changed servers
+        id: set-matrix
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            if [ "${{ inputs.server }}" == "all" ]; then
+              SERVERS='["mcp-hue","mcp-homeassistant","mcp-appletv","mcp-media"]'
+            else
+              SERVERS='["${{ inputs.server }}"]'
+            fi
+          else
+            CHANGED=""
+            for server in mcp-hue mcp-homeassistant mcp-appletv mcp-media; do
+              if git diff --name-only HEAD~1 HEAD | grep -q "^${server}/"; then
+                [ -z "$CHANGED" ] && CHANGED="\"${server}\"" || CHANGED="${CHANGED},\"${server}\""
+              fi
+            done
+            [ -z "$CHANGED" ] && SERVERS='[]' || SERVERS="[${CHANGED}]"
+          fi
+          echo "matrix={\"server\":${SERVERS}}" >> $GITHUB_OUTPUT
+
+  build:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.matrix != '{"server":[]}' }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: ${{ fromJson(needs.detect-changes.outputs.matrix) }}
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: ./${{ matrix.server }}
+          push: false
+          tags: ${{ env.REGISTRY }}/${{ matrix.server }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

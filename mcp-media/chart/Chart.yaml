@@ -1,0 +1,15 @@
+apiVersion: v2
+name: mcp-media
+description: MCP server for media management (Sonarr, Radarr, Plex, Trailarr)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mcp
+  - sonarr
+  - radarr
+  - plex
+  - trailarr
+  - media
+maintainers:
+  - name: SUSE

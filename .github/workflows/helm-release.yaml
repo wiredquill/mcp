@@ -1,0 +1,95 @@
+name: Release Helm Charts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'mcp-*/chart/**'
+      - '.github/workflows/helm-release.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.14.0
+
+      - name: Create packages directory
+        run: mkdir -p .helm-packages
+
+      - name: Package Helm charts
+        run: |
+          for chart_dir in mcp-*/chart; do
+            if [ -d "$chart_dir" ]; then
+              chart_name=$(dirname "$chart_dir")
+              echo "Packaging $chart_name..."
+              helm package "$chart_dir" -d .helm-packages/
+            fi
+          done
+
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+        continue-on-error: true
+
+      - name: Create gh-pages branch if it doesn't exist
+        run: |
+          if [ ! -d "gh-pages" ]; then
+            mkdir gh-pages
+            cd gh-pages
+            git init
+            git checkout -b gh-pages
+            git remote add origin https://github.com/${{ github.repository }}.git
+          fi
+
+      - name: Update Helm repository
+        run: |
+          cp .helm-packages/*.tgz gh-pages/ 2>/dev/null || true
+          cd gh-pages
+          if [ -f index.yaml ]; then
+            helm repo index . --merge index.yaml --url https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          else
+            helm repo index . --url https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          fi
+          cat > index.html << 'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head><title>SUSE MCP Helm Charts</title></head>
+          <body>
+            <h1>SUSE MCP Helm Charts</h1>
+            <p>Add this repository: <code id="url"></code></p>
+            <script>document.getElementById('url').textContent = window.location.href;</script>
+            <p><a href="index.yaml">index.yaml</a></p>
+          </body>
+          </html>
+          EOF
+
+      - name: Publish to gh-pages
+        run: |
+          cd gh-pages
+          git add .
+          git diff --staged --quiet || git commit -m "Update Helm repository"
+          git push origin gh-pages --force
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

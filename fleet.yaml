@@ -1,0 +1,66 @@
+# Fleet GitOps Configuration for MCP Servers
+# Deploy MCP servers to Rancher Kubernetes clusters via Fleet
+
+---
+apiVersion: fleet.cattle.io/v1alpha1
+kind: ClusterGroup
+metadata:
+  name: mcp-servers
+  namespace: fleet-default
+spec:
+  clusterSelector:
+    matchLabels:
+      name: "*"
+  autoHeal: true
+---
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: mcp-hue
+  namespace: fleet-default
+spec:
+  repo: https://github.com/wiredquill/mcp.git
+  branch: main
+  paths:
+    - mcp-hue/chart
+  targets:
+    - clusterGroup: mcp-servers
+---
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: mcp-homeassistant
+  namespace: fleet-default
+spec:
+  repo: https://github.com/wiredquill/mcp.git
+  branch: main
+  paths:
+    - mcp-homeassistant/chart
+  targets:
+    - clusterGroup: mcp-servers
+---
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: mcp-appletv
+  namespace: fleet-default
+spec:
+  repo: https://github.com/wiredquill/mcp.git
+  branch: main
+  paths:
+    - mcp-appletv/chart
+  targets:
+    - clusterGroup: mcp-servers
+---
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: mcp-media
+  namespace: fleet-default
+spec:
+  repo: https://github.com/wiredquill/mcp.git
+  branch: main
+  paths:
+    - mcp-media/chart
+  targets:
+    - clusterGroup: mcp-servers

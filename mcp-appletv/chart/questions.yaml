@@ -1,0 +1,78 @@
+questions:
+  - variable: appletv.host
+    default: ""
+    description: "Apple TV IP address (optional if name or identifier provided)"
+    type: string
+    label: Apple TV Host
+    group: "Apple TV Configuration"
+  - variable: appletv.name
+    default: ""
+    description: "Apple TV device name (optional if host or identifier provided)"
+    type: string
+    label: Apple TV Name
+    group: "Apple TV Configuration"
+  - variable: appletv.identifier
+    default: ""
+    description: "Apple TV unique identifier (optional if host or name provided)"
+    type: string
+    label: Apple TV Identifier
+    group: "Apple TV Configuration"
+  - variable: appletv.airplayCredentials
+    default: ""
+    description: "AirPlay pairing credentials"
+    type: password
+    label: AirPlay Credentials
+    group: "Apple TV Credentials"
+  - variable: appletv.companionCredentials
+    default: ""
+    description: "Companion protocol pairing credentials"
+    type: password
+    label: Companion Credentials
+    group: "Apple TV Credentials"
+  - variable: appletv.mrpCredentials
+    default: ""
+    description: "MRP (Media Remote Protocol) pairing credentials"
+    type: password
+    label: MRP Credentials
+    group: "Apple TV Credentials"
+  - variable: mcp.port
+    default: 8080
+    description: "Port for the MCP server"
+    type: int
+    label: MCP Port
+    group: "Server Configuration"
+  - variable: mcp.debug
+    default: false
+    description: "Enable debug mode"
+    type: boolean
+    label: Debug Mode
+    group: "Server Configuration"
+  - variable: service.type
+    default: "ClusterIP"
+    description: "Kubernetes service type"
+    type: enum
+    label: Service Type
+    group: "Service Configuration"
+    options:
+      - ClusterIP
+      - NodePort
+      - LoadBalancer
+  - variable: service.loadBalancerIP
+    default: ""
+    description: "LoadBalancer IP (only if service type is LoadBalancer)"
+    type: string
+    label: LoadBalancer IP
+    group: "Service Configuration"
+    show_if: "service.type=LoadBalancer"
+  - variable: image.repository
+    default: "ghcr.io/your-org/mcp-appletv"
+    description: "Container image repository"
+    type: string
+    label: Image Repository
+    group: "Container Image"
+  - variable: image.tag
+    default: "latest"
+    description: "Container image tag"
+    type: string
+    label: Image Tag
+    group: "Container Image"

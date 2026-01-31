@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mcp-media.fullname" . }}-config
+  labels:
+    {{- include "mcp-media.labels" . | nindent 4 }}
+data:
+  MCP_HOST: {{ .Values.mcp.host | quote }}
+  MCP_PORT: {{ .Values.mcp.port | quote }}
+  MCP_DEBUG: {{ .Values.mcp.debug | quote }}
+  SONARR_HOST: {{ .Values.sonarr.host | quote }}
+  SONARR_PORT: {{ .Values.sonarr.port | quote }}
+  SONARR_SSL: {{ .Values.sonarr.ssl | quote }}
+  RADARR_HOST: {{ .Values.radarr.host | quote }}
+  RADARR_PORT: {{ .Values.radarr.port | quote }}
+  RADARR_SSL: {{ .Values.radarr.ssl | quote }}
+  PLEX_HOST: {{ .Values.plex.host | quote }}
+  PLEX_PORT: {{ .Values.plex.port | quote }}
+  PLEX_SSL: {{ .Values.plex.ssl | quote }}
+  TRAILARR_HOST: {{ .Values.trailarr.host | quote }}
+  TRAILARR_PORT: {{ .Values.trailarr.port | quote }}
+  TRAILARR_SSL: {{ .Values.trailarr.ssl | quote }}

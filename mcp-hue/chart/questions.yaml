@@ -1,0 +1,56 @@
+questions:
+  - variable: hue.host
+    default: ""
+    description: "IP address of your Philips Hue Bridge"
+    type: string
+    label: Hue Bridge Host
+    group: "Hue Configuration"
+    required: true
+
+  - variable: hue.apiKey
+    default: ""
+    description: "Hue Bridge API Key (press link button, POST to https://<bridge>/api)"
+    type: password
+    label: Hue API Key
+    group: "Hue Configuration"
+    required: true
+
+  - variable: hue.ssl
+    default: true
+    description: "Use HTTPS (required for Hue API v2)"
+    type: boolean
+    label: Enable SSL
+    group: "Hue Configuration"
+
+  - variable: service.type
+    default: "LoadBalancer"
+    description: "Kubernetes service type"
+    type: enum
+    label: Service Type
+    group: "Networking"
+    options:
+      - "ClusterIP"
+      - "NodePort"
+      - "LoadBalancer"
+
+  - variable: service.loadBalancerIP
+    default: ""
+    description: "Static IP for LoadBalancer (optional)"
+    type: string
+    label: LoadBalancer IP
+    group: "Networking"
+    show_if: "service.type=LoadBalancer"
+
+  - variable: resources.requests.cpu
+    default: "100m"
+    description: "CPU request"
+    type: string
+    label: CPU Request
+    group: "Resources"
+
+  - variable: resources.requests.memory
+    default: "128Mi"
+    description: "Memory request"
+    type: string
+    label: Memory Request
+    group: "Resources"

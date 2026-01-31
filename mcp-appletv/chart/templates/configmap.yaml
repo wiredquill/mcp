@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mcp-appletv.fullname" . }}-config
+  labels:
+    {{- include "mcp-appletv.labels" . | nindent 4 }}
+data:
+  MCP_HOST: {{ .Values.mcp.host | quote }}
+  MCP_PORT: {{ .Values.mcp.port | quote }}
+  MCP_DEBUG: {{ .Values.mcp.debug | quote }}
+  APPLETV_HOST: {{ .Values.appletv.host | quote }}
+  APPLETV_NAME: {{ .Values.appletv.name | quote }}
+  APPLETV_IDENTIFIER: {{ .Values.appletv.identifier | quote }}

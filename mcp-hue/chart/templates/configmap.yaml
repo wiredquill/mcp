@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mcp-hue.fullname" . }}-config
+  labels:
+    {{- include "mcp-hue.labels" . | nindent 4 }}
+data:
+  MCP_HOST: {{ .Values.mcp.host | quote }}
+  MCP_PORT: {{ .Values.mcp.port | quote }}
+  MCP_DEBUG: {{ .Values.mcp.debug | quote }}
+  HUE_HOST: {{ .Values.hue.host | quote }}
+  HUE_SSL: {{ .Values.hue.ssl | quote }}

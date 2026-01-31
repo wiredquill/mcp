@@ -1,0 +1,49 @@
+questions:
+  - variable: hass.host
+    default: ""
+    description: "IP address of Home Assistant"
+    type: string
+    label: Home Assistant Host
+    group: "Home Assistant Configuration"
+    required: true
+
+  - variable: hass.port
+    default: 8123
+    description: "Home Assistant port"
+    type: int
+    label: Port
+    group: "Home Assistant Configuration"
+
+  - variable: hass.token
+    default: ""
+    description: "Long-Lived Access Token (Profile -> Long-Lived Access Tokens)"
+    type: password
+    label: Access Token
+    group: "Home Assistant Configuration"
+    required: true
+
+  - variable: hass.ssl
+    default: true
+    description: "Use HTTPS"
+    type: boolean
+    label: Enable SSL
+    group: "Home Assistant Configuration"
+
+  - variable: service.type
+    default: "LoadBalancer"
+    description: "Kubernetes service type"
+    type: enum
+    label: Service Type
+    group: "Networking"
+    options:
+      - "ClusterIP"
+      - "NodePort"
+      - "LoadBalancer"
+
+  - variable: service.loadBalancerIP
+    default: ""
+    description: "Static IP for LoadBalancer"
+    type: string
+    label: LoadBalancer IP
+    group: "Networking"
+    show_if: "service.type=LoadBalancer"

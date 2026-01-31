@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mcp-homeassistant.fullname" . }}-config
+  labels:
+    {{- include "mcp-homeassistant.labels" . | nindent 4 }}
+data:
+  MCP_HOST: {{ .Values.mcp.host | quote }}
+  MCP_PORT: {{ .Values.mcp.port | quote }}
+  MCP_DEBUG: {{ .Values.mcp.debug | quote }}
+  HASS_HOST: {{ .Values.hass.host | quote }}
+  HASS_PORT: {{ .Values.hass.port | quote }}
+  HASS_SSL: {{ .Values.hass.ssl | quote }}

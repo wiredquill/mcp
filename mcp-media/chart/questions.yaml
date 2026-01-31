@@ -1,0 +1,151 @@
+questions:
+  # Sonarr Configuration
+  - variable: sonarr.host
+    default: "localhost"
+    description: "Sonarr server hostname or IP"
+    type: string
+    label: Sonarr Host
+    group: "Sonarr Configuration"
+  - variable: sonarr.port
+    default: 8989
+    description: "Sonarr server port"
+    type: int
+    label: Sonarr Port
+    group: "Sonarr Configuration"
+  - variable: sonarr.apiKey
+    default: ""
+    description: "Sonarr API key"
+    type: password
+    label: Sonarr API Key
+    group: "Sonarr Configuration"
+  - variable: sonarr.ssl
+    default: false
+    description: "Use HTTPS for Sonarr connection"
+    type: boolean
+    label: Sonarr SSL
+    group: "Sonarr Configuration"
+
+  # Radarr Configuration
+  - variable: radarr.host
+    default: "localhost"
+    description: "Radarr server hostname or IP"
+    type: string
+    label: Radarr Host
+    group: "Radarr Configuration"
+  - variable: radarr.port
+    default: 7878
+    description: "Radarr server port"
+    type: int
+    label: Radarr Port
+    group: "Radarr Configuration"
+  - variable: radarr.apiKey
+    default: ""
+    description: "Radarr API key"
+    type: password
+    label: Radarr API Key
+    group: "Radarr Configuration"
+  - variable: radarr.ssl
+    default: false
+    description: "Use HTTPS for Radarr connection"
+    type: boolean
+    label: Radarr SSL
+    group: "Radarr Configuration"
+
+  # Plex Configuration
+  - variable: plex.host
+    default: "localhost"
+    description: "Plex server hostname or IP"
+    type: string
+    label: Plex Host
+    group: "Plex Configuration"
+  - variable: plex.port
+    default: 32400
+    description: "Plex server port"
+    type: int
+    label: Plex Port
+    group: "Plex Configuration"
+  - variable: plex.token
+    default: ""
+    description: "Plex authentication token"
+    type: password
+    label: Plex Token
+    group: "Plex Configuration"
+  - variable: plex.ssl
+    default: false
+    description: "Use HTTPS for Plex connection"
+    type: boolean
+    label: Plex SSL
+    group: "Plex Configuration"
+
+  # Trailarr Configuration
+  - variable: trailarr.host
+    default: "localhost"
+    description: "Trailarr server hostname or IP"
+    type: string
+    label: Trailarr Host
+    group: "Trailarr Configuration"
+  - variable: trailarr.port
+    default: 7889
+    description: "Trailarr server port"
+    type: int
+    label: Trailarr Port
+    group: "Trailarr Configuration"
+  - variable: trailarr.apiKey
+    default: ""
+    description: "Trailarr API key"
+    type: password
+    label: Trailarr API Key
+    group: "Trailarr Configuration"
+  - variable: trailarr.ssl
+    default: false
+    description: "Use HTTPS for Trailarr connection"
+    type: boolean
+    label: Trailarr SSL
+    group: "Trailarr Configuration"
+
+  # Server Configuration
+  - variable: mcp.port
+    default: 8080
+    description: "Port for the MCP server"
+    type: int
+    label: MCP Port
+    group: "Server Configuration"
+  - variable: mcp.debug
+    default: false
+    description: "Enable debug mode"
+    type: boolean
+    label: Debug Mode
+    group: "Server Configuration"
+
+  # Service Configuration
+  - variable: service.type
+    default: "ClusterIP"
+    description: "Kubernetes service type"
+    type: enum
+    label: Service Type
+    group: "Service Configuration"
+    options:
+      - ClusterIP
+      - NodePort
+      - LoadBalancer
+  - variable: service.loadBalancerIP
+    default: ""
+    description: "LoadBalancer IP (only if service type is LoadBalancer)"
+    type: string
+    label: LoadBalancer IP
+    group: "Service Configuration"
+    show_if: "service.type=LoadBalancer"
+
+  # Container Image
+  - variable: image.repository
+    default: "ghcr.io/your-org/mcp-media"
+    description: "Container image repository"
+    type: string
+    label: Image Repository
+    group: "Container Image"
+  - variable: image.tag
+    default: "latest"
+    description: "Container image tag"
+    type: string
+    label: Image Tag
+    group: "Container Image"

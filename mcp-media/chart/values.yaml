@@ -1,0 +1,56 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/your-org/mcp-media
+  tag: latest
+  pullPolicy: IfNotPresent
+
+mcp:
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+
+sonarr:
+  host: "localhost"
+  port: 8989
+  apiKey: ""
+  ssl: false
+
+radarr:
+  host: "localhost"
+  port: 7878
+  apiKey: ""
+  ssl: false
+
+plex:
+  host: "localhost"
+  port: 32400
+  token: ""
+  ssl: false
+
+trailarr:
+  host: "localhost"
+  port: 7889
+  apiKey: ""
+  ssl: false
+
+service:
+  type: ClusterIP
+  port: 8080
+  loadBalancerIP: ""
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+
+nameOverride: ""
+fullnameOverride: ""
