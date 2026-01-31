@@ -42,21 +42,21 @@ atvremote wizard
 
 Follow the prompts to pair with your Apple TV. This will generate credentials for MRP, AirPlay, and Companion protocols.
 
-### 2. Configuration
+### 2. Deploy with Helm
 
-Update `k8s/deployment.yaml` with your Apple TV details:
+Install using Helm:
 
-```yaml
-# In the ConfigMap - specify your Apple TV
-APPLETV_HOST: "192.168.1.100"  # IP address of your Apple TV
-
-# In the Secret - add credentials from pairing
-APPLETV_MRP_CREDENTIALS: "your-mrp-credentials"
-APPLETV_AIRPLAY_CREDENTIALS: "your-airplay-credentials"
-APPLETV_COMPANION_CREDENTIALS: "your-companion-credentials"
+```bash
+helm install mcp-appletv ./chart \
+  --set appletv.host="192.168.1.100" \
+  --set appletv.mrpCredentials="your-mrp-credentials" \
+  --set appletv.airplayCredentials="your-airplay-credentials" \
+  --set appletv.companionCredentials="your-companion-credentials"
 ```
 
-### 3. Build & Deploy
+Or configure values in the Rancher UI using the questions.yaml form.
+
+### 3. Building the Container
 
 ```bash
 # Build container
@@ -64,9 +64,6 @@ docker build -t registry.infra.wiredquill.com/repo/mcp-appletv:latest .
 
 # Push to registry
 docker push registry.infra.wiredquill.com/repo/mcp-appletv:latest
-
-# Deploy to Kubernetes
-kubectl apply -f k8s/deployment.yaml
 ```
 
 ## Claude Desktop Configuration

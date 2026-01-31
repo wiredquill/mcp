@@ -136,27 +136,24 @@ docker run -p 8080:8080 \
   mcp-hue:latest
 ```
 
-### Kubernetes (Rancher Fleet)
+### Kubernetes (Helm)
 
-1. Update `k8s/deployment.yaml`:
-   - Set `HUE_HOST` to your Hue Bridge IP
-   - Set `HUE_API_KEY` in the Secret
-   - Adjust `loadBalancerIP` if needed
+Install using Helm:
 
-2. Build and push the container:
+```bash
+helm install mcp-hue ./chart \
+  --set hue.host="192.168.1.100" \
+  --set hue.apiKey="your-hue-api-key"
+```
+
+Or configure values in the Rancher UI using the questions.yaml form.
+
+### Building the Container
 
 ```bash
 docker build -t registry.infra.wiredquill.com/repo/mcp-hue:latest .
 docker push registry.infra.wiredquill.com/repo/mcp-hue:latest
 ```
-
-3. Deploy to Kubernetes:
-
-```bash
-kubectl apply -f k8s/deployment.yaml
-```
-
-Or let Fleet auto-deploy from the wq-fleet repository.
 
 ## Claude Desktop Configuration
 
