@@ -1,0 +1,90 @@
+apiVersion: v1
+entries:
+  mcp-appletv:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-02-01T15:02:19.201096776Z"
+    description: MCP server for Apple TV control via pyatv
+    digest: 40afbb36e41b92ccfd5c75a9085ae51898469e157ce951231b45574241980be8
+    keywords:
+    - mcp
+    - appletv
+    - pyatv
+    - home-automation
+    maintainers:
+    - name: SUSE
+    name: mcp-appletv
+    type: application
+    urls:
+    - https://wiredquill.github.io/mcp/mcp-appletv-0.1.0.tgz
+    version: 0.1.0
+  mcp-homeassistant:
+  - annotations:
+      catalog.cattle.io/display-name: MCP Home Assistant
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-02-01T15:02:19.201440528Z"
+    description: MCP server for Home Assistant - Rancher/Kubernetes deployment
+    digest: b6cbd2bc8ba5c98a0f72bc67ba5c0efaa850999858eb09ea4a64f9f664e81ad6
+    home: https://github.com/wiredquill/mcp
+    keywords:
+    - mcp
+    - homeassistant
+    - smart-home
+    - automation
+    - suse
+    - rancher
+    maintainers:
+    - name: SUSE
+    name: mcp-homeassistant
+    type: application
+    urls:
+    - https://wiredquill.github.io/mcp/mcp-homeassistant-1.0.0.tgz
+    version: 1.0.0
+  mcp-hue:
+  - annotations:
+      catalog.cattle.io/display-name: MCP Hue
+      catalog.cattle.io/os: linux
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-02-01T15:02:19.201774331Z"
+    description: MCP server for Philips Hue smart lighting - Rancher/Kubernetes deployment
+    digest: 55d76e8bfa5c2ac500256f99c9bbaf8f6e7226eeed65a2d9e76b9a6e297759b0
+    home: https://github.com/wiredquill/mcp
+    keywords:
+    - mcp
+    - hue
+    - philips-hue
+    - smart-home
+    - lighting
+    - suse
+    - rancher
+    maintainers:
+    - name: SUSE
+      url: https://www.suse.com
+    name: mcp-hue
+    type: application
+    urls:
+    - https://wiredquill.github.io/mcp/mcp-hue-1.0.0.tgz
+    version: 1.0.0
+  mcp-media:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-02-01T15:02:19.202074952Z"
+    description: MCP server for media management (Sonarr, Radarr, Plex, Trailarr)
+    digest: edab70edf684b914d67be0814798a1e1592cdecf407713f12a6a31d775e55570
+    keywords:
+    - mcp
+    - sonarr
+    - radarr
+    - plex
+    - trailarr
+    - media
+    maintainers:
+    - name: SUSE
+    name: mcp-media
+    type: application
+    urls:
+    - https://wiredquill.github.io/mcp/mcp-media-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-02-01T15:02:19.200657947Z"
