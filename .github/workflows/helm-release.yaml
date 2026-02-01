@@ -45,51 +45,67 @@ jobs:
               helm package "$chart_dir" -d .helm-packages/
             fi
           done
+          ls -la .helm-packages/
 
-      - name: Checkout gh-pages branch
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: gh-pages
-        continue-on-error: true
-
-      - name: Create gh-pages branch if it doesn't exist
+      - name: Setup gh-pages branch
         run: |
-          if [ ! -d "gh-pages" ]; then
-            mkdir gh-pages
+          # Check if gh-pages branch exists
+          if git ls-remote --heads origin gh-pages | grep -q gh-pages; then
+            echo "gh-pages branch exists, fetching..."
+            git fetch origin gh-pages
+            git worktree add gh-pages origin/gh-pages
+          else
+            echo "Creating new gh-pages branch..."
+            git worktree add --detach gh-pages
             cd gh-pages
-            git init
-            git checkout -b gh-pages
-            git remote add origin https://github.com/${{ github.repository }}.git
+            git checkout --orphan gh-pages
+            git rm -rf . || true
+            touch .nojekyll
+            git add .nojekyll
+            git commit -m "Initialize gh-pages branch"
           fi
 
       - name: Update Helm repository
         run: |
           cp .helm-packages/*.tgz gh-pages/ 2>/dev/null || true
           cd gh-pages
+
+          # Generate or update index.yaml
           if [ -f index.yaml ]; then
             helm repo index . --merge index.yaml --url https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           else
             helm repo index . --url https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           fi
+
+          # Create index.html
           cat > index.html << 'EOF'
           <!DOCTYPE html>
           <html>
           <head><title>SUSE MCP Helm Charts</title></head>
           <body>
             <h1>SUSE MCP Helm Charts</h1>
-            <p>Add this repository: <code id="url"></code></p>
-            <script>document.getElementById('url').textContent = window.location.href;</script>
+            <p>Add this repository:</p>
+            <pre>helm repo add suse-mcp https://wiredquill.github.io/mcp/</pre>
             <p><a href="index.yaml">index.yaml</a></p>
           </body>
           </html>
           EOF
 
+          # Ensure .nojekyll exists
+          touch .nojekyll
+
+          echo "Files in gh-pages:"
+          ls -la
+
       - name: Publish to gh-pages
         run: |
           cd gh-pages
           git add .
-          git diff --staged --quiet || git commit -m "Update Helm repository"
-          git push origin gh-pages --force
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Helm repository"
+            git push origin gh-pages
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
