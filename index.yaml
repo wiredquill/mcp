@@ -3,9 +3,9 @@ entries:
   mcp-appletv:
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-02-01T15:02:19.201096776Z"
+    created: "2026-03-04T22:40:09.319720859Z"
     description: MCP server for Apple TV control via pyatv
-    digest: 40afbb36e41b92ccfd5c75a9085ae51898469e157ce951231b45574241980be8
+    digest: 2e02cf26173611dd234b38d11690c00577492ee01809cedf75e160c5876750bd
     keywords:
     - mcp
     - appletv
@@ -18,14 +18,40 @@ entries:
     urls:
     - https://wiredquill.github.io/mcp/mcp-appletv-0.1.0.tgz
     version: 0.1.0
+  mcp-govee:
+  - annotations:
+      catalog.cattle.io/display-name: MCP Govee
+      catalog.cattle.io/os: linux
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-03-04T22:40:09.320151164Z"
+    description: MCP server for Govee torch light - Rancher/Kubernetes deployment
+    digest: ef3980534b37d6306eb1258d34bcc0a74d0cbd2804a4e61d3a5b052240501e7f
+    home: https://github.com/wiredquill/mcp
+    keywords:
+    - mcp
+    - govee
+    - torch
+    - smart-home
+    - lighting
+    - suse
+    - rancher
+    maintainers:
+    - name: SUSE
+      url: https://www.suse.com
+    name: mcp-govee
+    type: application
+    urls:
+    - https://wiredquill.github.io/mcp/mcp-govee-1.0.0.tgz
+    version: 1.0.0
   mcp-homeassistant:
   - annotations:
       catalog.cattle.io/display-name: MCP Home Assistant
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-02-01T15:02:19.201440528Z"
+    created: "2026-03-04T22:40:09.320692577Z"
     description: MCP server for Home Assistant - Rancher/Kubernetes deployment
-    digest: b6cbd2bc8ba5c98a0f72bc67ba5c0efaa850999858eb09ea4a64f9f664e81ad6
+    digest: e0fca7db6a37156397cfba1ee06035fa394f79d98667bdcc083810252f3d1d9c
     home: https://github.com/wiredquill/mcp
     keywords:
     - mcp
@@ -47,9 +73,9 @@ entries:
       catalog.cattle.io/os: linux
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-02-01T15:02:19.201774331Z"
+    created: "2026-03-04T22:40:09.321490551Z"
     description: MCP server for Philips Hue smart lighting - Rancher/Kubernetes deployment
-    digest: 55d76e8bfa5c2ac500256f99c9bbaf8f6e7226eeed65a2d9e76b9a6e297759b0
+    digest: 42571995a9dc59063bc3bf535c2acc3b3a30fa8b55aad9bf8847b661a0636d76
     home: https://github.com/wiredquill/mcp
     keywords:
     - mcp
@@ -70,9 +96,9 @@ entries:
   mcp-media:
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-02-01T15:02:19.202074952Z"
+    created: "2026-03-04T22:40:09.321882535Z"
     description: MCP server for media management (Sonarr, Radarr, Plex, Trailarr)
-    digest: edab70edf684b914d67be0814798a1e1592cdecf407713f12a6a31d775e55570
+    digest: e8d50938d9885bd0757207c9839f434b863c206a9cd57a8e31d95ba1c3b01b1a
     keywords:
     - mcp
     - sonarr
@@ -87,4 +113,4 @@ entries:
     urls:
     - https://wiredquill.github.io/mcp/mcp-media-0.1.0.tgz
     version: 0.1.0
-generated: "2026-02-01T15:02:19.200657947Z"
+generated: "2026-03-04T22:40:09.319286376Z"
