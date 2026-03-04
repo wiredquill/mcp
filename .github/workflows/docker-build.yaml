@@ -81,6 +81,10 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Get chart version
+        id: chart-version
+        run: echo "version=$(grep '^appVersion:' ${{ matrix.server }}/chart/Chart.yaml | awk '{print $2}' | tr -d '\"')" >> $GITHUB_OUTPUT
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
@@ -88,6 +92,7 @@ jobs:
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ matrix.server }}:latest
+            ${{ env.REGISTRY }}/${{ matrix.server }}:${{ steps.chart-version.outputs.version }}
             ${{ env.REGISTRY }}/${{ matrix.server }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
