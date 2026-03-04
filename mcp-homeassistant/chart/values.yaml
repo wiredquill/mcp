@@ -1,6 +1,6 @@
 image:
-  repository: registry.suse.com/mcp/mcp-homeassistant
-  tag: "1.0.0"
+  repository: registry.infra.wiredquill.com/repo/mcp-homeassistant
+  tag: "latest"
   pullPolicy: IfNotPresent
 
 service:
