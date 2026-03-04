@@ -150,3 +150,36 @@ servers:
           type: secret
           templated: true
           mandatory: false
+
+  - name: mcp-govee
+    image: registry.suse.com/mcp/mcp-govee:1.0.0
+    type: server
+    meta:
+      category: smart-home
+      tags:
+        - govee
+        - torch
+        - lighting
+        - smart-home
+        - suse
+        - rancher
+      sidecarConfig:
+        commandType: docker
+        command: "docker run -p 8080:8080 -e GOVEE_HOST={{config.govee.host}} registry.suse.com/mcp/mcp-govee:1.0.0"
+        port: 8080
+        source: registry.suse.com/mcp/mcp-govee
+    about:
+      title: "MCP Govee"
+      description: "MCP server for Govee torch light via local LAN API"
+    source:
+      project: https://github.com/wiredquill/mcp
+      tag: "1.0.0"
+    config:
+      description: "Govee device connection settings (enable LAN Control in the Govee app)"
+      secrets:
+        - env: GOVEE_HOST
+          name: host
+          example: "192.168.1.100"
+          type: text
+          templated: true
+          mandatory: false

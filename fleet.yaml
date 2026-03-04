@@ -64,3 +64,16 @@ spec:
     - mcp-media/chart
   targets:
     - clusterGroup: mcp-servers
+---
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: mcp-govee
+  namespace: fleet-default
+spec:
+  repo: https://github.com/wiredquill/mcp.git
+  branch: main
+  paths:
+    - mcp-govee/chart
+  targets:
+    - clusterGroup: mcp-servers

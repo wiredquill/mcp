@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mcp-govee.fullname" . }}-config
+  labels:
+    {{- include "mcp-govee.labels" . | nindent 4 }}
+data:
+  MCP_HOST: {{ .Values.mcp.host | quote }}
+  MCP_PORT: {{ .Values.mcp.port | quote }}
+  MCP_DEBUG: {{ .Values.mcp.debug | quote }}
+  GOVEE_HOST: {{ .Values.govee.host | quote }}
+  GOVEE_DISCOVERY_TIMEOUT: {{ .Values.govee.discoveryTimeout | quote }}
+  GOVEE_COMMAND_TIMEOUT: {{ .Values.govee.commandTimeout | quote }}

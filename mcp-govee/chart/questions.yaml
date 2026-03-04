@@ -1,0 +1,62 @@
+questions:
+  - variable: govee.host
+    default: ""
+    description: "IP address of your Govee device (enable LAN Control in the Govee app first). Leave empty to use govee_discover tool instead."
+    type: string
+    label: Govee Device IP
+    group: "Govee Configuration"
+    required: false
+
+  - variable: govee.discoveryTimeout
+    default: "3.0"
+    description: "Seconds to wait for UDP discovery responses"
+    type: string
+    label: Discovery Timeout
+    group: "Govee Configuration"
+
+  - variable: govee.commandTimeout
+    default: "3.0"
+    description: "Seconds to wait for a device status response"
+    type: string
+    label: Command Timeout
+    group: "Govee Configuration"
+
+  - variable: networking.hostNetwork
+    default: false
+    description: "Use the host network namespace. Required for govee_discover (UDP multicast) to reach devices on the LAN."
+    type: boolean
+    label: Enable Host Network
+    group: "Networking"
+
+  - variable: service.type
+    default: "LoadBalancer"
+    description: "Kubernetes service type"
+    type: enum
+    label: Service Type
+    group: "Networking"
+    options:
+      - "ClusterIP"
+      - "NodePort"
+      - "LoadBalancer"
+
+  - variable: service.loadBalancerIP
+    default: ""
+    description: "Static IP for LoadBalancer (optional)"
+    type: string
+    label: LoadBalancer IP
+    group: "Networking"
+    show_if: "service.type=LoadBalancer"
+
+  - variable: resources.requests.cpu
+    default: "100m"
+    description: "CPU request"
+    type: string
+    label: CPU Request
+    group: "Resources"
+
+  - variable: resources.requests.memory
+    default: "128Mi"
+    description: "Memory request"
+    type: string
+    label: Memory Request
+    group: "Resources"
