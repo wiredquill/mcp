@@ -3,7 +3,7 @@
 
 servers:
   - name: mcp-hue
-    image: registry.suse.com/mcp/mcp-hue:1.0.0
+    image: ghcr.io/wiredquill/mcp-hue:1.0.0
     type: server
     meta:
       category: smart-home
@@ -16,9 +16,9 @@ servers:
         - rancher
       sidecarConfig:
         commandType: docker
-        command: "docker run -p 8080:8080 -e HUE_HOST={{config.hue.host}} -e HUE_API_KEY={{config.hue.apiKey}} registry.suse.com/mcp/mcp-hue:1.0.0"
+        command: "docker run -p 8080:8080 -e HUE_HOST={{config.hue.host}} -e HUE_API_KEY={{config.hue.apiKey}} ghcr.io/wiredquill/mcp-hue:1.0.0"
         port: 8080
-        source: registry.suse.com/mcp/mcp-hue
+        source: ghcr.io/wiredquill/mcp-hue
     about:
       title: "MCP Hue"
       description: "MCP server for Philips Hue smart lighting"
@@ -42,7 +42,7 @@ servers:
           mandatory: true
 
   - name: mcp-homeassistant
-    image: registry.suse.com/mcp/mcp-homeassistant:1.0.0
+    image: ghcr.io/wiredquill/mcp-homeassistant:1.0.0
     type: server
     meta:
       category: smart-home
@@ -54,9 +54,9 @@ servers:
         - rancher
       sidecarConfig:
         commandType: docker
-        command: "docker run -p 8080:8080 -e HASS_HOST={{config.hass.host}} -e HASS_TOKEN={{config.hass.token}} registry.suse.com/mcp/mcp-homeassistant:1.0.0"
+        command: "docker run -p 8080:8080 -e HASS_HOST={{config.hass.host}} -e HASS_TOKEN={{config.hass.token}} ghcr.io/wiredquill/mcp-homeassistant:1.0.0"
         port: 8080
-        source: registry.suse.com/mcp/mcp-homeassistant
+        source: ghcr.io/wiredquill/mcp-homeassistant
     about:
       title: "MCP Home Assistant"
       description: "MCP server for Home Assistant home automation"
@@ -80,7 +80,7 @@ servers:
           mandatory: true
 
   - name: mcp-appletv
-    image: registry.suse.com/mcp/mcp-appletv:1.0.0
+    image: ghcr.io/wiredquill/mcp-appletv:1.0.0
     type: server
     meta:
       category: smart-home
@@ -93,9 +93,9 @@ servers:
         - rancher
       sidecarConfig:
         commandType: docker
-        command: "docker run -p 8080:8080 -e APPLETV_HOST={{config.appletv.host}} registry.suse.com/mcp/mcp-appletv:1.0.0"
+        command: "docker run -p 8080:8080 -e APPLETV_HOST={{config.appletv.host}} ghcr.io/wiredquill/mcp-appletv:1.0.0"
         port: 8080
-        source: registry.suse.com/mcp/mcp-appletv
+        source: ghcr.io/wiredquill/mcp-appletv
     about:
       title: "MCP Apple TV"
       description: "MCP server for Apple TV remote control"
@@ -113,7 +113,7 @@ servers:
           mandatory: true
 
   - name: mcp-media
-    image: registry.suse.com/mcp/mcp-media:1.0.0
+    image: ghcr.io/wiredquill/mcp-media:1.0.0
     type: server
     meta:
       category: media
@@ -126,9 +126,9 @@ servers:
         - rancher
       sidecarConfig:
         commandType: docker
-        command: "docker run -p 8080:8080 registry.suse.com/mcp/mcp-media:1.0.0"
+        command: "docker run -p 8080:8080 ghcr.io/wiredquill/mcp-media:1.0.0"
         port: 8080
-        source: registry.suse.com/mcp/mcp-media
+        source: ghcr.io/wiredquill/mcp-media
     about:
       title: "MCP Media"
       description: "MCP server for media management (Sonarr, Radarr, Plex)"
@@ -152,7 +152,7 @@ servers:
           mandatory: false
 
   - name: mcp-govee
-    image: registry.suse.com/mcp/mcp-govee:1.0.0
+    image: ghcr.io/wiredquill/mcp-govee:1.0.0
     type: server
     meta:
       category: smart-home
@@ -165,9 +165,9 @@ servers:
         - rancher
       sidecarConfig:
         commandType: docker
-        command: "docker run -p 8080:8080 -e GOVEE_HOST={{config.govee.host}} registry.suse.com/mcp/mcp-govee:1.0.0"
+        command: "docker run -p 8080:8080 -e GOVEE_HOST={{config.govee.host}} ghcr.io/wiredquill/mcp-govee:1.0.0"
         port: 8080
-        source: registry.suse.com/mcp/mcp-govee
+        source: ghcr.io/wiredquill/mcp-govee
     about:
       title: "MCP Govee"
       description: "MCP server for Govee torch light via local LAN API"
